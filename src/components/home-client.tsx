@@ -5,7 +5,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
 } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -15,7 +14,6 @@ import Aurora from "@/components/aurora";
 import BlurText from "@/components/blur-text";
 import { CopyMarkdownPanel } from "@/components/copy-markdown-panel";
 import GradientASCII from "@/components/gradient-ascii";
-import ScrambledText from "@/components/scrambled-text";
 import cncebDinodocs from "@/images/cnceb-dinodocs.svg";
 
 const handleAnimationComplete = () => {
@@ -90,18 +88,6 @@ export default function HomeClient({
     target: storyRef,
     offset: ["start start", "end end"],
   });
-  const welcomeOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.12, 0.32],
-    [1, 1, 0],
-  );
-  const welcomeY = useTransform(scrollYProgress, [0.12, 0.32], [0, -24]);
-  const introductionOpacity = useTransform(
-    scrollYProgress,
-    [0.3, 0.52],
-    [0, 1],
-  );
-  const introductionY = useTransform(scrollYProgress, [0.3, 0.52], [24, 0]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setShowIntroduction(latest >= 0.28);
@@ -168,7 +154,9 @@ export default function HomeClient({
 
           <motion.div
             className="absolute inset-0 flex items-center justify-center px-6 pb-20 pt-40 sm:px-10"
-            style={{ opacity: welcomeOpacity, y: welcomeY }}
+            initial={false}
+            animate={{ opacity: showIntroduction ? 0 : 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             aria-hidden={showIntroduction}
           >
             <div className="flex w-full max-w-6xl translate-y-6 flex-col items-center text-center sm:translate-y-10">
@@ -194,24 +182,13 @@ export default function HomeClient({
 
           <motion.div
             className="absolute inset-0 flex items-center justify-center px-6 sm:px-10"
-            style={{ opacity: introductionOpacity, y: introductionY }}
+            initial={false}
+            animate={{ opacity: showIntroduction ? 1 : 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             aria-hidden={!showIntroduction}
           >
             {showIntroduction && (
-              <ScrambledText
-                className="scrambled-text-demo"
-                effect="scramble"
-                radius={100}
-                strength={1}
-                trail={0.6}
-                duration={1.2}
-                speed={0.5}
-                scrambleChars="🦖🦕"
-                clickBurst
-                intro
-              >
-                {introduction}
-              </ScrambledText>
+              <p className="scrambled-text-demo text-white/90">{introduction}</p>
             )}
           </motion.div>
         </div>
