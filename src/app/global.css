@@ -76,14 +76,6 @@ html:has([data-home-page]) {
   scrollbar-gutter: auto;
 }
 
-.scrambled-text-demo {
-  margin: 0 auto;
-  max-width: 43rem;
-  font-family: inherit;
-  font-size: 1.5rem;
-  line-height: 2rem;
-}
-
 html.lenis,
 html.lenis body {
   height: auto;

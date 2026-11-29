@@ -1,11 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
@@ -77,20 +73,16 @@ export default function HomeClient({
     { value: stats.collections, label: "Notebooks" },
     { value: stats.pages, label: "Pages" },
   ];
-  const storyRef = useRef<HTMLElement>(null);
   const auroraRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const [showIntroduction, setShowIntroduction] = useState(false);
   const [narrativeKey, setNarrativeKey] = useState(0);
+  const [showIntroduction, setShowIntroduction] = useState(false);
   const [auroraVisible, setAuroraVisible] = useState(false);
   const [auroraKey, setAuroraKey] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: storyRef,
-    offset: ["start start", "end end"],
-  });
+  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    setShowIntroduction(latest >= 0.28);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setShowIntroduction(latest >= 96);
   });
 
   const scrollToTop = () => {
@@ -125,72 +117,68 @@ export default function HomeClient({
       data-home-page
       className="relative isolate flex-1 bg-[#05070d] text-white"
     >
-      <section ref={storyRef} className="relative z-10 h-[160svh]">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          <div className="absolute inset-0">
-            <GradientASCII
+      <section className="relative z-10">
+        <div className="absolute inset-0">
+          <GradientASCII
+            key={narrativeKey}
+            colors={["#17255f", "#4169c1", "#9ac8ff", "#eef7ff"]}
+            shape="horizon"
+            characters=" =+xX0S8#@"
+            cellSize={17}
+            density={0.76}
+            glyphOpacity={0.72}
+            gradientOpacity={0.82}
+            glow={0.3}
+            depthOfField={0.08}
+            flicker={0.16}
+            softness={0.64}
+            flow={0.6}
+            speed={0.7}
+            grain={0.055}
+          />
+        </div>
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.16)_0%,transparent_32%,rgba(5,7,13,0.12)_62%,rgba(5,7,13,0.72)_100%)]"
+          aria-hidden="true"
+        />
+
+        <div className="relative flex h-svh items-center justify-center px-6 pb-20 pt-40 sm:px-10">
+          <div className="flex w-full max-w-6xl translate-y-6 flex-col items-center text-center sm:translate-y-10">
+            <BlurText
               key={narrativeKey}
-              colors={["#17255f", "#4169c1", "#9ac8ff", "#eef7ff"]}
-              shape="horizon"
-              characters=" =+xX0S8#@"
-              cellSize={17}
-              density={0.76}
-              glyphOpacity={0.72}
-              gradientOpacity={0.82}
-              glow={0.3}
-              depthOfField={0.08}
-              flicker={0.16}
-              softness={0.64}
-              flow={0.6}
-              speed={0.7}
-              grain={0.055}
+              text="Welcome to DinoDocs"
+              effect="focus"
+              animateBy="letters"
+              direction="top"
+              staggerFrom="center"
+              trigger="view"
+              delay={20}
+              stepDuration={0.5}
+              blur={14}
+              distance={0}
+              onAnimationComplete={handleAnimationComplete}
+              className="text-2xl mb-8"
+              loopDelay={1.6}
+              focusOnHover
             />
           </div>
+        </div>
 
-          <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.16)_0%,transparent_32%,rgba(5,7,13,0.12)_62%,rgba(5,7,13,0.72)_100%)]"
-            aria-hidden="true"
-          />
-
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center px-6 pb-20 pt-40 sm:px-10"
+        <div className="relative mx-auto -mt-[24svh] w-full max-w-3xl px-6 pb-[14svh] sm:px-10 sm:pb-[16svh]">
+          <motion.p
+            className="max-w-[43rem] text-left text-lg leading-8 text-white/80 sm:text-xl sm:leading-9"
             initial={false}
-            animate={{ opacity: showIntroduction ? 0 : 1 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            aria-hidden={showIntroduction}
-          >
-            <div className="flex w-full max-w-6xl translate-y-6 flex-col items-center text-center sm:translate-y-10">
-              <BlurText
-                key={narrativeKey}
-                text="Welcome to DinoDocs"
-                effect="focus"
-                animateBy="letters"
-                direction="top"
-                staggerFrom="center"
-                trigger="view"
-                delay={20}
-                stepDuration={0.5}
-                blur={14}
-                distance={0}
-                onAnimationComplete={handleAnimationComplete}
-                className="text-2xl mb-8"
-                loopDelay={1.6}
-                focusOnHover
-              />
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center px-6 sm:px-10"
-            initial={false}
-            animate={{ opacity: showIntroduction ? 1 : 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            animate={{
+              opacity: showIntroduction ? 1 : 0,
+              y: showIntroduction ? 0 : 24,
+              filter: showIntroduction ? "blur(0px)" : "blur(10px)",
+            }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             aria-hidden={!showIntroduction}
           >
-            {showIntroduction && (
-              <p className="scrambled-text-demo text-white/90">{introduction}</p>
-            )}
-          </motion.div>
+            {introduction}
+          </motion.p>
         </div>
       </section>
 
