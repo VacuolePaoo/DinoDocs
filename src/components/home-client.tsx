@@ -1,94 +1,240 @@
 "use client";
 
 import Lenis from "lenis";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Aurora from "@/components/aurora";
 import BlurText from "@/components/blur-text";
-import { CopyMarkdownPanel } from "@/components/copy-markdown-panel";
 import GradientASCII from "@/components/gradient-ascii";
 import cncebDinodocs from "@/images/cnceb-dinodocs.svg";
 
-const handleAnimationComplete = () => {
-  console.log("Animation completed!");
-};
-
-const introduction =
-  "DinoDocs is a digital garden where ideas take root and knowledge grows over time. Explore technical notes, practical experiments, and product documentation—carefully collected, connected, and refined into something useful.";
+const homeHorizontalPadding = "px-[clamp(1.5rem,7vw,10rem)]";
 
 const productEntries = [
   {
     title: "Moments",
-    description: "Usage guide and development docs for Moments.",
+    description: "零成本自部署Serverless方案说说，支持可见控制、内容接口",
     href: "/docs/moments",
   },
   {
     title: "Astro Cupertino",
-    description: "Setup, configuration, and theme guide for Astro Cupertino.",
+    description:
+      "使用Astro框架开发的Cupertino风格博客，拥有飞快的构建速度、完美SEO和无障碍",
     href: "/docs/cupertino",
   },
   {
-    title: "震动音乐",
-    description: "Usage guide and development docs for 震动音乐.",
+    title: "BandMusic",
+    description: "小米手环9-10 使用线性马达播放音乐",
     href: "/docs/bandmusic",
   },
 ];
 
 const noteEntries = [
   {
-    title: "开发笔记",
-    description: "Engineering notes and development records.",
+    title: "技术经验",
+    description:
+      "项目实践、踩坑经验、开发经验积累，也有自用工具、提示词和网站收藏",
     href: "/notes/dev",
   },
   {
-    title: "高中资源",
-    description: "Study resources collected over the years.",
+    title: "高中生存指南",
+    description: "随笔记录：高中经历、学习资源、心态等",
     href: "/notes/study",
   },
 ];
 
-const pageLinks = [
-  { title: "Moments", href: "/docs/moments" },
-  { title: "Astro Cupertino", href: "/docs/cupertino" },
-  { title: "震动音乐", href: "/docs/bandmusic" },
-  { title: "开发笔记", href: "/notes/dev" },
-  { title: "高中资源", href: "/notes/study" },
-  { title: "Docs", href: "/docs" },
+const docEntries = [
+  ...productEntries.map((entry) => ({ ...entry, category: "产品文档" })),
+  ...noteEntries.map((entry) => ({ ...entry, category: "笔记" })),
 ];
 
+function HomeHero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLUListElement>(null);
+  const overflowRef = useRef(0);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    const viewport = viewportRef.current;
+    const rail = railRef.current;
+    if (!section || !sticky || !viewport || !rail) return undefined;
+
+    let frame: number | undefined;
+
+    const update = () => {
+      frame = undefined;
+      if (reduceMotion) return;
+
+      const distance = section.offsetHeight - sticky.offsetHeight;
+      const maxScroll = overflowRef.current;
+      if (distance <= 0 || maxScroll <= 0) {
+        viewport.scrollLeft = 0;
+        return;
+      }
+
+      const progress = Math.min(
+        1,
+        Math.max(0, -section.getBoundingClientRect().top / distance),
+      );
+      viewport.scrollLeft = progress * maxScroll;
+    };
+
+    const requestUpdate = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(update);
+    };
+
+    const measure = () => {
+      const styles = window.getComputedStyle(viewport);
+      const availableWidth =
+        viewport.clientWidth -
+        Number.parseFloat(styles.paddingLeft) -
+        Number.parseFloat(styles.paddingRight);
+      const measuredOverflow = Math.max(
+        0,
+        Math.ceil(rail.scrollWidth - availableWidth),
+      );
+      const nextOverflow = measuredOverflow > 1 ? measuredOverflow : 0;
+
+      overflowRef.current = nextOverflow;
+      section.style.height =
+        nextOverflow > 0 && !reduceMotion
+          ? `calc(100svh + ${nextOverflow}px)`
+          : "100svh";
+      requestUpdate();
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(rail);
+    measure();
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", measure);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", measure);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [reduceMotion]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative z-10"
+      style={{ height: "100svh" }}
+    >
+      <div ref={stickyRef} className="sticky top-0 h-svh overflow-hidden">
+        <div className="absolute inset-0">
+          <GradientASCII
+            colors={["#17255f", "#4169c1", "#9ac8ff", "#eef7ff"]}
+            shape="horizon"
+            characters=" DINOSAURdinosaur"
+            cellSize={17}
+            density={0.76}
+            glyphOpacity={0.72}
+            gradientOpacity={0.82}
+            glow={0.7}
+            depthOfField={0.08}
+            flicker={0.16}
+            softness={0.64}
+            flow={0.6}
+            speed={0.7}
+            grain={0.055}
+          />
+        </div>
+
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.16)_0%,transparent_32%,rgba(5,7,13,0.12)_62%,rgba(5,7,13,0.72)_100%)]"
+          aria-hidden="true"
+        />
+
+        <div className="relative flex h-full flex-col justify-end pb-16 sm:pb-20">
+          <div className={`${homeHorizontalPadding} mb-6 sm:mb-8`}>
+            <h1 className="sr-only">DinoDocs</h1>
+            <BlurText
+              text="Welcome to DinoDocs"
+              effect="focus"
+              animateBy="letters"
+              direction="top"
+              staggerFrom="start"
+              trigger="load"
+              delay={20}
+              stepDuration={0.5}
+              blur={14}
+              distance={0}
+              className="text-left text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl"
+              focusOnHover
+            />
+          </div>
+          <nav
+            ref={viewportRef}
+            aria-label="文档入口"
+            className={`${homeHorizontalPadding} w-full overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          >
+            <ul ref={railRef} className="flex w-max gap-4 sm:gap-5">
+              {docEntries.map((item, index) => (
+                <motion.li
+                  key={item.href}
+                  className="shrink-0"
+                  initial={
+                    reduceMotion
+                      ? false
+                      : { opacity: 0, y: 24, scale: 0.97, filter: "blur(12px)" }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    filter: "blur(0px)",
+                  }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.75,
+                    delay: reduceMotion ? 0 : 0.35 + index * 0.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <Link
+                    href={item.href}
+                    className="group flex h-44 w-[clamp(16rem,24vw,21rem)] flex-col rounded-2xl border border-white/10 bg-white/[0.045] p-5 backdrop-blur-md transition-[border-color,background-color] hover:border-white/25 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-48"
+                  >
+                    <span className="block text-2xl font-semibold tracking-[-0.025em] text-white">
+                      {item.title}
+                    </span>
+                    <span className="mt-2 block text-sm leading-6 text-white/50">
+                      {item.description}
+                    </span>
+                    <span className="mt-auto pt-5 font-mono text-[11px] tracking-[0.12em] text-white/40">
+                      {item.category}
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomeClient({
-  stats,
   builtAt,
   copyrightYear,
 }: {
-  stats: { products: number; collections: number; pages: number };
   builtAt: string;
   copyrightYear: string;
 }) {
-  const statItems = [
-    { value: stats.products, label: "Products" },
-    { value: stats.collections, label: "Notebooks" },
-    { value: stats.pages, label: "Pages" },
-  ];
   const auroraRef = useRef<HTMLDivElement>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-  const [narrativeKey, setNarrativeKey] = useState(0);
-  const [showIntroduction, setShowIntroduction] = useState(false);
   const [auroraVisible, setAuroraVisible] = useState(false);
   const [auroraKey, setAuroraKey] = useState(0);
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setShowIntroduction(latest >= 96);
-  });
-
-  const scrollToTop = () => {
-    lenisRef.current?.scrollTo(0);
-    setNarrativeKey((key) => key + 1);
-  };
 
   useEffect(() => {
     const element = auroraRef.current;
@@ -105,11 +251,7 @@ export default function HomeClient({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return undefined;
     const lenis = new Lenis({ autoRaf: true, duration: 0.9 });
-    lenisRef.current = lenis;
-    return () => {
-      lenisRef.current = null;
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 
   return (
@@ -117,271 +259,86 @@ export default function HomeClient({
       data-home-page
       className="relative isolate flex-1 bg-[#05070d] text-white"
     >
-      <section className="relative z-10">
-        <div className="absolute inset-0">
-          <GradientASCII
-            key={narrativeKey}
-            colors={["#17255f", "#4169c1", "#9ac8ff", "#eef7ff"]}
-            shape="horizon"
-            characters=" =+xX0S8#@"
-            cellSize={17}
-            density={0.76}
-            glyphOpacity={0.72}
-            gradientOpacity={0.82}
-            glow={0.3}
-            depthOfField={0.08}
-            flicker={0.16}
-            softness={0.64}
-            flow={0.6}
-            speed={0.7}
-            grain={0.055}
-          />
-        </div>
+      <HomeHero />
 
+      <footer className="relative z-10">
         <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.16)_0%,transparent_32%,rgba(5,7,13,0.12)_62%,rgba(5,7,13,0.72)_100%)]"
-          aria-hidden="true"
-        />
-
-        <div className="relative flex h-svh items-center justify-center px-6 pb-20 pt-40 sm:px-10">
-          <div className="flex w-full max-w-6xl translate-y-6 flex-col items-center text-center sm:translate-y-10">
-            <BlurText
-              key={narrativeKey}
-              text="Welcome to DinoDocs"
-              effect="focus"
-              animateBy="letters"
-              direction="top"
-              staggerFrom="center"
-              trigger="view"
-              delay={20}
-              stepDuration={0.5}
-              blur={14}
-              distance={0}
-              onAnimationComplete={handleAnimationComplete}
-              className="text-2xl mb-8"
-              loopDelay={1.6}
-              focusOnHover
-            />
-          </div>
-        </div>
-
-        <div className="relative mx-auto -mt-[24svh] w-full max-w-3xl px-6 pb-[14svh] sm:px-10 sm:pb-[16svh]">
-          <motion.p
-            className="max-w-[43rem] text-left text-lg leading-8 text-white/80 sm:text-xl sm:leading-9"
-            initial={false}
-            animate={{
-              opacity: showIntroduction ? 1 : 0,
-              y: showIntroduction ? 0 : 24,
-              filter: showIntroduction ? "blur(0px)" : "blur(10px)",
-            }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            aria-hidden={!showIntroduction}
-          >
-            {introduction}
-          </motion.p>
-        </div>
-      </section>
-
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-6 pb-24 pt-6 sm:px-10 sm:pt-8">
-        <section>
-          <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-            {statItems.map((stat) => (
-              <p key={stat.label} className="font-mono text-sm text-white/50">
-                <span className="mr-1.5 text-lg font-semibold text-white">
-                  {stat.value}
-                </span>
-                {stat.label}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-16 sm:mt-20">
-          <h2 className="text-2xl font-medium tracking-[-0.04em] text-white">
-            Explore Products
-          </h2>
-          <ul className="mt-8 border-y border-white/10">
-            {productEntries.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group block py-5 transition-colors"
-                >
-                  <span className="block text-lg font-medium text-white transition-colors group-hover:text-blue-200">
-                    {item.title}
-                  </span>
-                  <span className="mt-1 block text-sm leading-6 text-white/50">
-                    {item.description}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-16 sm:mt-20">
-          <h2 className="text-2xl font-medium tracking-[-0.04em] text-white">
-            Read Notes
-          </h2>
-          <ul className="mt-8 border-y border-white/10">
-            {noteEntries.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group block py-5 transition-colors"
-                >
-                  <span className="block text-lg font-medium text-white transition-colors group-hover:text-blue-200">
-                    {item.title}
-                  </span>
-                  <span className="mt-1 block text-sm leading-6 text-white/50">
-                    {item.description}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-16 sm:mt-20">
-          <h2 className="text-2xl font-medium tracking-[-0.04em] text-white">
-            AI-Friendly
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <p className="font-mono text-sm text-white">
-                llms.txt · llms-full.txt
-              </p>
-              <p className="mt-1 text-sm text-white/50">
-                AI entry points for every collection.
-              </p>
-              <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.04] p-3 font-mono text-xs leading-6">
-                {[
-                  "/docs/moments/llms.txt",
-                  "/docs/moments/llms-full.txt",
-                  "/notes/dev/llms.txt",
-                  "/notes/dev/llms-full.txt",
-                ].map((path) => (
-                  <p key={path}>
-                    <span className="text-emerald-400">GET</span>{" "}
-                    <a
-                      href={path}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-white/60 underline-offset-4 transition-colors hover:text-fd-primary hover:underline"
-                    >
-                      {path}
-                    </a>
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <p className="font-mono text-sm text-white">.md</p>
-              <p className="mt-1 text-sm text-white/50">
-                Append .md to any page URL for raw Markdown.
-              </p>
-              <div className="mt-4">
-                <a
-                  href="/docs/moments/getting-started.md"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 font-mono text-xs transition-colors hover:border-fd-primary/50"
-                >
-                  <span className="truncate text-white/50">
-                    /docs/moments/getting-started
-                  </span>
-                  <span className="shrink-0 text-fd-primary">.md</span>
-                </a>
-              </div>
-            </div>
-
-            <CopyMarkdownPanel className="md:col-span-2" />
-          </div>
-        </section>
-      </div>
-
-      <footer className="relative z-10 border-t border-white/10">
-        <div className="mx-auto w-full max-w-3xl px-6 pt-8 sm:px-10">
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-sm text-white/50 transition-colors hover:text-fd-primary"
-          >
-            Back to top
-            <ArrowUp className="size-4" />
-          </button>
-        </div>
-
-        <div className="mx-auto w-full max-w-3xl px-6 pt-32 pb-24 sm:px-10 sm:pt-48 sm:pb-32">
-          <Image
-            src={cncebDinodocs}
-            alt="CNCEB Studio · DinoDocs"
-            className="h-20 w-auto"
-          />
-          <div className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-3">
-            <div>
-              <p className="text-sm font-medium text-white">Products</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                {productEntries.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-white/50 transition-colors hover:text-fd-primary"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-white">Notes</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                {noteEntries.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-white/50 transition-colors hover:text-fd-primary"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-white">About</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link
-                    href="/docs"
-                    className="text-white/50 transition-colors hover:text-fd-primary"
+          className={`${homeHorizontalPadding} w-full py-14 text-left sm:py-16`}
+        >
+          <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between md:gap-16">
+            <div className="shrink-0">
+              <Image
+                src={cncebDinodocs}
+                alt="CNCEB Studio · DinoDocs"
+                className="h-16 w-auto sm:h-20"
+              />
+              <div className="mt-8 space-y-1.5 text-sm font-medium text-white/40">
+                <p>© {copyrightYear} CNCEB Studio 版权所有</p>
+                <p>
+                  文档内容遵循{" "}
+                  <a
+                    href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-2 transition-colors hover:text-fd-primary"
                   >
-                    Switch Docs
-                  </Link>
-                </li>
-              </ul>
+                    CC BY-NC-SA 4.0
+                  </a>{" "}
+                  协议共享
+                </p>
+                <p>构建于 {builtAt}</p>
+              </div>
             </div>
-          </div>
-          <div className="mt-16 space-y-1.5 text-sm font-medium text-white/40">
-            <p>© {copyrightYear} CNCEB Studio. All rights reserved.</p>
-            <p>
-              Content licensed under{" "}
-              <a
-                href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-2 transition-colors hover:text-fd-primary"
-              >
-                CC BY-NC-SA 4.0
-              </a>
-            </p>
-            <p>Built at {builtAt}</p>
+
+            <div className="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3 md:gap-x-16 lg:gap-x-20">
+              <div>
+                <p className="text-sm font-medium text-white">产品文档</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {productEntries.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-white/50 transition-colors hover:text-fd-primary"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-white">笔记</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {noteEntries.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-white/50 transition-colors hover:text-fd-primary"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-white">关于</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  <li>
+                    <Link
+                      href="/docs"
+                      className="text-white/50 transition-colors hover:text-fd-primary"
+                    >
+                      切换文档
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div ref={auroraRef} className="relative h-56 w-full sm:h-72">
+        <div ref={auroraRef} className="relative h-40 w-full sm:h-48">
           {auroraVisible && (
             <Aurora
               key={auroraKey}

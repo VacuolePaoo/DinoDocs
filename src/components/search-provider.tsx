@@ -1,7 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { useTheme } from 'next-themes';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import DefaultSearchDialog from 'fumadocs-ui/components/dialog/search-default';
 
@@ -27,6 +28,22 @@ const translations = {
   'Copied Anchor Link(heading anchor)(aria-label)': '已复制标题链接',
 };
 
+function ExplicitTheme({ children }: { children: ReactNode }) {
+  const { theme, setTheme } = useTheme();
+
+  useEffect(() => {
+    if (theme === 'system') {
+      setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      return;
+    }
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.classList.remove('system');
+    }
+  }, [theme, setTheme]);
+
+  return children;
+}
+
 export function SearchProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
@@ -37,8 +54,9 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     <RootProvider
       i18n={{ locale: 'zh-CN', translations }}
       search={{ SearchDialog: DefaultSearchDialog, options: { api } }}
+      theme={{ defaultTheme: 'light', enableSystem: false, themes: ['light', 'dark'] }}
     >
-      {children}
+      <ExplicitTheme>{children}</ExplicitTheme>
     </RootProvider>
   );
 }
