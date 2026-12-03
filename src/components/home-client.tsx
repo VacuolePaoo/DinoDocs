@@ -11,6 +11,8 @@ import GradientASCII from "@/components/gradient-ascii";
 import cncebDinodocs from "@/images/cnceb-dinodocs.svg";
 
 const homeHorizontalPadding = "px-[clamp(1.5rem,7vw,10rem)]";
+const footerLinkClass =
+  "inline-flex h-8 items-center rounded-xl px-2 text-sm text-white/50 transition-[background-color,color] hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-primary";
 
 const productEntries = [
   {
@@ -293,12 +295,12 @@ export default function HomeClient({
             <div className="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3 md:gap-x-16 lg:gap-x-20">
               <div>
                 <p className="text-sm font-medium text-white">产品文档</p>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-3 -mx-2 space-y-1 text-sm">
                   {productEntries.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-white/50 transition-colors hover:text-fd-primary"
+                        className={footerLinkClass}
                       >
                         {item.title}
                       </Link>
@@ -308,12 +310,12 @@ export default function HomeClient({
               </div>
               <div>
                 <p className="text-sm font-medium text-white">笔记</p>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-3 -mx-2 space-y-1 text-sm">
                   {noteEntries.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-white/50 transition-colors hover:text-fd-primary"
+                        className={footerLinkClass}
                       >
                         {item.title}
                       </Link>
@@ -323,11 +325,11 @@ export default function HomeClient({
               </div>
               <div>
                 <p className="text-sm font-medium text-white">关于</p>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-3 -mx-2 space-y-1 text-sm">
                   <li>
                     <Link
                       href="/docs"
-                      className="text-white/50 transition-colors hover:text-fd-primary"
+                      className={footerLinkClass}
                     >
                       切换文档
                     </Link>
