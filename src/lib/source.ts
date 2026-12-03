@@ -98,7 +98,7 @@ export const noteCollections: {
   icon: 'CodeXml' | 'GraduationCap';
 }[] = [
   { slug: 'dev', title: '技术经验', description: '项目实践、踩坑经验、开发经验积累，也有自用工具、提示词和网站收藏', icon: 'CodeXml' },
-  { slug: 'study', title: '高中生存指南', description: '随笔记录：高中经历、学习资源、心态等', icon: 'GraduationCap' },
+  { slug: 'study', title: '高中', description: '杂乱的内容', icon: 'GraduationCap' },
 ];
 
 export function isProductSlug(value: string): value is ProductSlug {

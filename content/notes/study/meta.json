@@ -1,5 +1,5 @@
 {
-  "title": "高中生存指南",
+  "title": "高中",
   "icon": "GraduationCap",
   "root": true,
   "pages": ["index", "getting-started"]

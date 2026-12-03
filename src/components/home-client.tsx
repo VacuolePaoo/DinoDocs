@@ -39,8 +39,8 @@ const noteEntries = [
     href: "/notes/dev",
   },
   {
-    title: "高中生存指南",
-    description: "随笔记录：高中经历、学习资源、心态等",
+    title: "高中",
+    description: "杂乱的内容",
     href: "/notes/study",
   },
 ];
