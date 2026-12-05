@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
+  AskAIDropdown,
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
-  MarkdownCopyButton,
 } from '@/layouts/spacious/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
@@ -20,6 +20,26 @@ export default async function Page(props: PageProps<'/docs/[product]/[[...slug]]
   if (!page) notFound();
   const MDX = page.data.body;
 
+  // BandMusic 首页是定制页面：仅渲染 MDX 内容（含头部卡片），无标题头部、TOC、面包屑与翻页
+  const isCustomHome = product === 'bandmusic' && !slug;
+
+  if (isCustomHome) {
+    return (
+      <DocsPage
+        toc={[]}
+        tableOfContent={{ enabled: false, style: 'block' }}
+        tableOfContentPopover={{ enabled: false, style: 'block' }}
+        breadcrumb={{ enabled: false }}
+        footer={{ enabled: false }}
+      >
+        <DocsBody>
+          <h1 className="sr-only">{page.data.title}</h1>
+          <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+
   return (
     <DocsPage
       toc={page.data.toc}
@@ -27,10 +47,12 @@ export default async function Page(props: PageProps<'/docs/[product]/[[...slug]]
       tableOfContent={{ style: 'block' }}
       tableOfContentPopover={{ style: 'block' }}
     >
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={`${page.url}.md`} />
+      <div className="flex flex-row gap-4 items-start border-b pb-6">
+        <div className="min-w-0 flex-1">
+          <DocsTitle>{page.data.title}</DocsTitle>
+          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+        </div>
+        <AskAIDropdown markdownUrl={`${page.url}.md`} className="mt-1.5" />
       </div>
       <DocsBody>
         <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />

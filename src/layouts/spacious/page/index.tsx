@@ -239,4 +239,4 @@ export function PageLastUpdate({
 
 export { type BreadcrumbProps, Breadcrumb as PageBreadcrumb } from './slots/breadcrumb';
 export { type FooterProps, Footer as PageFooter } from './slots/footer';
-export { MarkdownCopyButton, ViewOptionsPopover } from '../../../components/ai/page-actions';
+export { AskAIDropdown } from '../../../components/ai/page-actions';

@@ -5,10 +5,10 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-  MarkdownCopyButton,
 } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
+import { AskAIDropdown } from '@/components/ai/page-actions';
 import { notesSource } from '@/lib/source';
 import { getPageImageUrl } from '@/lib/shared';
 
@@ -24,10 +24,12 @@ export default async function Page(props: PageProps<'/notes/[[...slug]]'>) {
       full={page.data.full}
       tableOfContent={{ style: 'block' }}
     >
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={`${page.url}.md`} />
+      <div className="flex flex-row gap-4 items-start border-b pb-6">
+        <div className="min-w-0 flex-1">
+          <DocsTitle>{page.data.title}</DocsTitle>
+          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+        </div>
+        <AskAIDropdown markdownUrl={`${page.url}.md`} className="mt-1.5" />
       </div>
       <DocsBody>
         <MDX components={getMDXComponents({ a: createRelativeLink(notesSource, page) })} />

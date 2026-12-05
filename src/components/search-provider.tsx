@@ -14,6 +14,12 @@ const translations = {
   'No results found(search dialog)': '未找到结果',
   'Copy Markdown(page actions)': '复制 Markdown',
   'Copied Markdown(page actions)': '已复制 Markdown',
+  'Ask AI(page actions)': '问 AI',
+  'Copy Prompt(page actions)': '复制提示词',
+  'Copied Prompt(page actions)': '已复制提示词',
+  'View Markdown(page actions)': '查看 Markdown',
+  'Read {url}, I want to ask questions about it.(page actions)':
+    '请阅读 {url}，我想就它的内容提问。',
   'On this page(table of contents)': '本页目录',
   'Previous Page(pagination)': '上一页',
   'Next Page(pagination)': '下一页',
