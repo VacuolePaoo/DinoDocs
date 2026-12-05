@@ -1,4 +1,13 @@
 {
   "title": "BandMusic",
-  "pages": ["index", "getting-started"]
+  "icon": "AudioLines",
+  "pages": [
+    "[House][BandMusic](/docs/bandmusic)",
+    "---开始使用---",
+    "...getting-started",
+    "---更多信息---",
+    "...more-info",
+    "---常见问题---",
+    "...faq"
+  ]
 }

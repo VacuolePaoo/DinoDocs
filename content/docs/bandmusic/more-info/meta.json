@@ -1,0 +1,5 @@
+{
+  "title": "更多信息",
+  "description": "兼容性、版本日志与开发计划",
+  "pages": ["compatibility", "changelog", "roadmap"]
+}
