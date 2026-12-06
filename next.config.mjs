@@ -18,6 +18,10 @@ const config = {
   async rewrites() {
     return [
       {
+        source: '/umami/send',
+        destination: 'https://umami.api.236668.xyz/api/send',
+      },
+      {
         source: '/notes/:path*.md',
         destination: '/llms.mdx/notes/notes/:path*',
       },

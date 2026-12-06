@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 import { SearchProvider } from '@/components/search-provider';
 import { siteConfig } from '@/config';
 import './global.css';
@@ -16,7 +14,12 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         {umami.enabled && (
-          <Script defer src={umami.scriptUrl} data-website-id={umami.websiteId} />
+          <script
+            defer
+            src={umami.scriptUrl}
+            data-host-url={umami.hostUrl}
+            data-website-id={umami.websiteId}
+          />
         )}
       </head>
       <body className="flex flex-col min-h-screen">
