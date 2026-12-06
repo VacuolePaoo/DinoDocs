@@ -1,8 +1,43 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import type { InferPageType } from 'fumadocs-core/source';
+import { createElement } from 'react';
+import { icons } from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
+import { AstroBoxIcon } from '@/components/astro-box-icon';
+
+const customIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  AstroBox: AstroBoxIcon,
+};
+
+function replaceIcon<T extends { icon?: unknown }>(node: T): T {
+  if (typeof node.icon !== 'string') return node;
+  const Custom = customIcons[node.icon];
+  if (Custom) {
+    node.icon = createElement(Custom);
+    return node;
+  }
+  const Icon = icons[node.icon as keyof typeof icons];
+  if (!Icon) {
+    console.warn(`[icons] Unknown icon detected: ${node.icon}.`);
+    return node;
+  }
+  node.icon = createElement(Icon);
+  return node;
+}
+
+/** Resolves icon names to Lucide icons, with support for custom icons. */
+function createIconPlugin() {
+  return {
+    name: 'vacuole:icon',
+    transformPageTree: {
+      file: <T extends { icon?: unknown }>(node: T) => replaceIcon(node),
+      folder: <T extends { icon?: unknown }>(node: T) => replaceIcon(node),
+      separator: <T extends { icon?: unknown }>(node: T) => replaceIcon(node),
+    },
+  };
+}
 
 const notes = defineDocs({
   dir: 'content/notes',
@@ -43,25 +78,25 @@ const bandmusic = defineDocs({
 export const notesSource = loader({
   baseUrl: '/notes',
   source: notes.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  plugins: [createIconPlugin()],
 });
 
 export const momentsSource = loader({
   baseUrl: '/docs/moments',
   source: moments.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  plugins: [createIconPlugin()],
 });
 
 export const cupertinoSource = loader({
   baseUrl: '/docs/cupertino',
   source: cupertino.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  plugins: [createIconPlugin()],
 });
 
 export const bandmusicSource = loader({
   baseUrl: '/docs/bandmusic',
   source: bandmusic.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  plugins: [createIconPlugin()],
 });
 
 export const productSources = {
