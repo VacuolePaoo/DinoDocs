@@ -45,6 +45,10 @@ export interface DocsLayoutProps extends BaseLayoutProps {
   aiChat?: AIChatOptions;
   sidebar?: Omit<SidebarProviderProps, 'children'>;
   slots?: Partial<DocsSlots>;
+  /**
+   * Override the docs content width (`--fd-page-width`, default 760px)
+   */
+  pageWidth?: string | number;
 }
 
 interface SlotsProps extends BaseSlotsProps<DocsLayoutProps> {
@@ -75,7 +79,7 @@ const { useBaseSlots } = baseSlots({
 });
 
 export function DocsLayout(props: DocsLayoutProps) {
-  const { tree, tabs: tabsOptions, aiChat, sidebar, slots: customSlots = {}, children } = props;
+  const { tree, tabs: tabsOptions, aiChat, sidebar, slots: customSlots = {}, pageWidth, children } = props;
   const linkItems = useLinkItems(props);
   const { baseSlots, baseProps } = useBaseSlots(props);
   const tabs = useMemo(() => {
@@ -107,6 +111,7 @@ export function DocsLayout(props: DocsLayoutProps) {
               gridTemplate: `"sidebar header right" auto
 "sidebar toc-popover right" var(--fd-toc-popover-height, 0px)
 "sidebar main right" 1fr / var(--fd-sidebar-col) minmax(0, 1fr) auto`,
+              ...(pageWidth !== undefined && { '--fd-page-width': pageWidth }),
             }}
           >
             <SkipToContent />
