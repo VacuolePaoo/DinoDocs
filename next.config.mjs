@@ -18,7 +18,7 @@ const config = {
   async rewrites() {
     return [
       {
-        source: '/umami/send',
+        source: '/api/send',
         destination: 'https://umami.api.236668.xyz/api/send',
       },
       {
