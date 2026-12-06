@@ -1,0 +1,11 @@
+{
+    "title": "更多教程",
+    "description": "BandMusic之外的技术教程",
+    "pages": [
+        "install-firmware",
+        "[AstroBox][使用AstroBox](https://abox.run/docs/usage)",
+        "[Download][安装本地资源](https://abox.run/docs/usage/resource#local)",
+        "file-formats",
+        "get-music"
+    ]
+}

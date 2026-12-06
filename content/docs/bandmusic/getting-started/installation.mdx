@@ -1,6 +1,106 @@
 ---
 title: 安装
-description: 将 BandMusic 安装到手环上
 icon: Download
 ---
 
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+## 兼容性自检
+
+正式开始前请检查你的设备是否受支持：
+
+<Accordions>
+<Accordion title="✅受支持的设备" id="supported-devices">
+
+- 小米手环10
+- 小米手环10NFC
+- 小米手环10陶瓷版
+- 小米手环9
+- 小米手环9NFC
+- 小米手环9陶瓷版
+
+</Accordion>
+<Accordion title="❌不受支持的设备" id="not-supported">
+
+- ❌小米手环11系列
+- ❌小米手环8及以下
+- ❌小米手环Pro版（方屏）
+- ❌红米手环、手表
+- ❌其他品牌手环、手表
+
+</Accordion>
+</Accordions>
+
+如果你的设备受支持，请检查**固件版本**：打开手环**设置——关于——OS版本**
+
+支持的版本如下：
+
+- 小米手环9 `3.1.35`
+- 小米手环10 `3.1.28` 或 `3.1.33`
+
+如果你的固件版本对不上，请参照 [安装手环固件](/docs/bandmusic/guide/install-firmware)
+
+## 手机侧安装
+
+<Callout type="warn" title="传输器仅支持Android系统手机"></Callout>
+
+### 使用夸克网盘下载
+
+#### 1. 下载
+
+使用夸克网盘客户端转存并下载安装包
+
+https://pan.quark.cn/s/d5696ffdd3cb?pwd=dbYB
+
+#### 2. 安装
+
+安装刚才下载的安装包，如果系统提示**不安全、有风险、未备案**等，请自行搜索“XX手机如何安装第三方软件”
+
+### 在群文件获取
+
+#### 1. 下载
+
+下载 群文件/手环端APP 中的安装包
+
+![群文件示例](https://dinoimg.236668.xyz/file/docs/bandmusic/1Hur59Wt.png)
+
+#### 2. 安装
+
+安装刚才下载的安装包，如果系统提示**不安全、有风险、未备案**等，请自行搜索“XX手机如何安装第三方软件”
+
+### 常见问题
+
+**下载的安装包有`.1`后缀名，无法打开**
+
+解决方法：打开文件管理——安装包，找到刚才下载的安装包文件，**重命名文件**，将`.1`后缀名删除后保存，再次打开
+
+## 手环侧安装
+
+手环上一共要安装两个文件，两个必须同时存在，是配套使用的
+
+1. 后端表盘
+2. 传输器快应用
+
+### 使用表盘自定义工具
+
+![](https://dinoimg.236668.xyz/file/docs/bandmusic/irTZR6co.png)
+
+### 手动安装
+
+![](https://dinoimg.236668.xyz/file/docs/bandmusic/jbEou6nz.png)
+
+下载 群文件/米环文件 中的 表盘`.face` 和 快应用`.rpk` 
+
+使用 [AstroBox](https://astrobox.online/) 、[OronBox](https://oronbox.zxor.org/) 等工具手动安装
+
+快应用（.rpk）前端自动适配两种型号的手环，米环10文件夹内的包虽然写 `band9` ，其实可以通用
+
+## 安装后自查
+
+安装后自行检查是否存在：
+
+1. 手机上的“马达音乐”传输器
+2. 手环上的表盘
+3. 手环上的“马达音乐”快应用
+
+**缺一不可**

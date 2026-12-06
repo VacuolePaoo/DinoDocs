@@ -3,11 +3,14 @@
   "icon": "AudioLines",
   "pages": [
     "[House][BandMusic](/docs/bandmusic)",
+    "[QuestionMark][如何提问](/docs/bandmusic/ask)",
     "---开始使用---",
     "...getting-started",
-    "---更多信息---",
-    "...more-info",
+    "---更多教程---",
+    "...guide",
     "---常见问题---",
-    "...faq"
+    "...faq",
+    "---更多信息---",
+    "...more-info"
   ]
 }

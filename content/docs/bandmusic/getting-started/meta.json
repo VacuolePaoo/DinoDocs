@@ -1,5 +1,10 @@
 {
   "title": "开始使用",
-  "description": "安装、导入音乐与使用前的准备",
-  "pages": ["installation", "import-music", "precautions", "band-settings"]
+  "description": "安装、导入音乐等基本功能，及最佳使用建议",
+  "pages": [
+    "installation",
+    "import-music",
+    "precautions",
+    "band-settings"
+  ]
 }
