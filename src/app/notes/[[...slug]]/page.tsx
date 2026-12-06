@@ -7,6 +7,7 @@ import {
   DocsTitle,
 } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import { getMDXComponents } from '@/components/mdx';
 import { AskAIDropdown } from '@/components/ai/page-actions';
 import { notesSource } from '@/lib/source';
@@ -32,7 +33,9 @@ export default async function Page(props: PageProps<'/notes/[[...slug]]'>) {
         <AskAIDropdown markdownUrl={`${page.url}.md`} className="mt-1.5" />
       </div>
       <DocsBody>
-        <MDX components={getMDXComponents({ a: createRelativeLink(notesSource, page) })} />
+        <Lightbox>
+          <MDX components={getMDXComponents({ a: createRelativeLink(notesSource, page) })} />
+        </Lightbox>
       </DocsBody>
     </DocsPage>
   );

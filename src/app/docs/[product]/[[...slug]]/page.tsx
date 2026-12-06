@@ -8,6 +8,7 @@ import {
   DocsTitle,
 } from '@/layouts/spacious/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import { getMDXComponents } from '@/components/mdx';
 import { isProductSlug, productSources } from '@/lib/source';
 import { getPageImageUrl } from '@/lib/shared';
@@ -34,7 +35,9 @@ export default async function Page(props: PageProps<'/docs/[product]/[[...slug]]
       >
         <DocsBody>
           <h1 className="sr-only">{page.data.title}</h1>
-          <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+          <Lightbox>
+            <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+          </Lightbox>
         </DocsBody>
       </DocsPage>
     );
@@ -55,7 +58,9 @@ export default async function Page(props: PageProps<'/docs/[product]/[[...slug]]
         <AskAIDropdown markdownUrl={`${page.url}.md`} className="mt-1.5" />
       </div>
       <DocsBody>
-        <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        <Lightbox>
+          <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        </Lightbox>
       </DocsBody>
     </DocsPage>
   );
