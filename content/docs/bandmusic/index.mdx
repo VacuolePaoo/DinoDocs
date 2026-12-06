@@ -4,13 +4,24 @@ description: 小米手环9-10 使用线性马达播放音乐
 icon: House
 ---
 
+import { Rocket, CircleHelp } from 'lucide-react';
 import { ScannerCard } from '@/components/scanner-card';
+import { QQGroupCard } from '@/components/qq-group-card';
+import { AskCard } from '@/components/ask-card';
 
 <ScannerCard title="BandMusic" />
 
-**BandMusic** 是面向小米手环9和10的震动音乐播放器，完全免费
+**BandMusic** 是面向小米手环**9和10**的震动音乐播放器，完全免费
 
 利用手环内置的线性马达，通过不同频率的震动在手环上“播放”音乐
 
-## 交流群 `1124495331`
+加入官方QQ群，获取最新资源和技术帮助 👇
 
+<QQGroupCard />
+
+<AskCard />
+
+<Cards>
+  <Card title="快速开始" description="将 BandMusic 安装到手环上" href="/docs/bandmusic/getting-started/installation" icon={<Rocket />} />
+  <Card title="常见问题" description="其实所有问题都是眼瞎导致的" href="/docs/bandmusic/faq" icon={<CircleHelp />} />
+</Cards>
